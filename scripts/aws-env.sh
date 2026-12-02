@@ -14,3 +14,4 @@ export AWS_EC2_METADATA_DISABLED=true
 export AWS_DISABLE_HOST_PREFIX_INJECTION=true
 export AWS_REGION=us-east-1
 export AWS_DEFAULT_REGION=us-east-1
+export AWS_CLI_AUTO_PROMPT=on-partial
