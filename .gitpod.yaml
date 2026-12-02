@@ -1,0 +1,16 @@
+tasks:
+  - name: AWS Emulator
+    before: |
+      bash scripts/install-aws.sh
+    command: |
+      aws-emulator --telemetry off
+
+  - name: AWS CLI
+    command: |
+      source scripts/aws-env.sh
+
+      timeout 60 bash -c 'until curl -fsS \
+        --cacert "$AWS_CA_BUNDLE" \
+        "$AWS_ENDPOINT_URL/__admin/health" \
+        >/dev/null 2>&1; do sleep 1; done' &&
+        aws sts get-caller-identity
